@@ -61,6 +61,16 @@ def ql(x: float) -> str:
     return "--" if pd.isna(x) else f"{x * 1e4:.2f}"
 
 
+def num(x: float, dp: int = 2) -> str:
+    """Signed number with a typographic minus, matching the article's tables
+    (e.g. Table 1 writes $-$6.139, not -6.139). An ASCII hyphen renders as a
+    hyphen, which is visibly shorter than the minus used elsewhere."""
+    if pd.isna(x):
+        return "--"
+    s = f"{abs(x):.{dp}f}"
+    return ("$-$" + s) if x < 0 else s
+
+
 def table(caption: str, label: str, colspec: str, header: str,
           body: list[str]) -> str:
     return ("\\begin{table}[H]\n\\centering\\small\n"
@@ -93,7 +103,7 @@ def table_dm(dm: pd.DataFrame) -> str:
         for H in (72, 168):
             for stage in ("raw", "recalibrated"):
                 r = d.loc[(H, stage, m)]
-                cells += [f"{r['DM']:.2f}", fp(r["p"]), fp(r["p_fdr"])]
+                cells += [num(r["DM"]), fp(r["p"]), fp(r["p_fdr"])]
         return f"{NAME[m]} & " + " & ".join(cells) + "\\\\"
 
     header = (
