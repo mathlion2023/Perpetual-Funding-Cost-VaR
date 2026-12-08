@@ -59,7 +59,7 @@ def aci_recalibrate(bt: pd.DataFrame, alpha: float = 0.95, gamma: float = 0.02, 
 
 def rolling_quantile_recalibrate(bt: pd.DataFrame, alpha: float = 0.95, min_history: int = 20) -> pd.DataFrame:
     """Referee-requested simpler baseline (Topic1_FRL_Referee_Report.pdf,
-    item 3): static split-conformal correction, i.e. aci_recalibrate with the
+    item 3): fixed-level expanding-window recalibration, i.e. aci_recalibrate with the
     online a_t update removed. The adjustment at each origin is var_t plus
     the alpha-quantile of all earlier (fully realised) forecast errors --
     the level never moves away from alpha, so this isolates how much of
