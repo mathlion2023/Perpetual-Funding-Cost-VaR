@@ -48,8 +48,10 @@ MODELS = [
 # headline horizons and are re-run here so the grid is internally consistent.
 HORIZON_GRID = (24, 48, 72, 96, 120, 144, 168)
 
-# Referee item 2: common rolling windows, in days.
-WINDOW_GRID_DAYS = (180, 365)
+# Referee item 2: common rolling windows, in days.  730 days is included even
+# though the sample starts 2022-04-01, so for origins before April 2024 it
+# coincides with the expanding window; it is the upper end of the comparison.
+WINDOW_GRID_DAYS = (180, 365, 730)
 
 PANEL = (config.OUTPUT_DIR / "full_run_2026_11_25_svjtfix_2022_2025"
          / "H72" / "panel.parquet")

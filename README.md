@@ -65,6 +65,15 @@ so their output is consistent with the main table by construction.
 | `run_frl_dm_mcs_2026_12_08.py` | Diebold-Mariano tests against the lowest-loss model and Model Confidence Sets (Hansen, Lunde & Nason, 2011), raw and recalibrated (Appendix Tables A11-A12) |
 | `run_frl_horizon_window_grid_2026_12_08.py` | Backtests at every horizon from 1 to 7 days, and under common 180- and 365-day rolling estimation windows (Appendix Tables A13-A14) |
 | `make_frl_extra_tables_2026_12_08.py` | Renders Appendix Tables A11-A14 as LaTeX |
+| `make_frl_horizon_figure_2026_12_08.py` | Appendix figure: exception rate against horizon, raw and recalibrated |
+| `run_frl_response_numbers_2026_12_08.py` | Headline counts across horizons and estimation windows; Diebold-Mariano with Newey-West variance and the Harvey, Leybourne & Newbold (1997) small-sample correction; model confidence sets including an equal-weight combination; the zero-funding-spell regression |
+| `run_frl_two_part_2026_12_08.py` | Two-part (hurdle) benchmark backtest, using `models/two_part.py` |
+
+`models/two_part.py` is a hurdle benchmark for the zero-inflated target: a
+logit for the probability that gross funding over the horizon is exactly zero,
+and HAR-QR for the positive part, evaluated at the level implied by the two
+parts. It is a benchmark for the "natural next step" named in the paper's
+conclusion, not one of the eleven models in the main comparison.
 
 The Model Confidence Set in `run_frl_dm_mcs_2026_12_08.py` is implemented directly
 from Hansen, Lunde & Nason (2011) and cross-checked against `arch.bootstrap.MCS`;
